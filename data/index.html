@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>ESP32-CAM</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<h1>ESP32-CAM</h1>
+
+<img id="bild" src="/jpg">
+
+<br>
+
+<button onclick="toggle()">Streaming starten</button>
+
+<script>
+let on = false;
+
+/**
+ * Function: toggle
+ * Purpose : Switch the camera display between a single JPEG image and MJPEG streaming.
+ * IN      : None; the function reads the image and button elements from the document.
+ * POST    : The image URL, streaming state and button label have been updated.
+ * RETURN  : void
+ */
+function toggle() {
+    let img = document.getElementById("bild");
+    let btn = document.querySelector("button");
+
+    on = !on;
+
+    img.src = on ? "/stream" : "/jpg?t=" + Date.now();
+    btn.innerText = on ? "Streaming stoppen" : "Streaming starten";
+}
+</script>
+
+</body>
+</html>
